@@ -1,0 +1,136 @@
+---
+globs: *.test.tsx,*.spec.ts,*.test.ts
+alwaysApply: false
+---
+# Testing Standards
+
+## Testing Framework: React Testing Library
+
+### Core Philosophy
+- **Test behavior, not implementation**
+- Write tests from the user's perspective
+- Focus on what users see and interact with
+- Avoid testing implementation details
+
+## Test Structure: Arrange-Act-Assert (AAA) Pattern
+
+### Pattern Overview
+Every test must follow the **Arrange-Act-Assert** pattern:
+
+1. **Arrange**: Set up the test data, render components, configure mocks
+2. **Act**: Perform the action being tested (user interaction, function call, etc.)
+3. **Assert**: Verify the expected outcome
+
+### Example Structure
+```typescript
+describe('ComponentName', () => {
+  it('should do something specific', () => {
+    // Arrange
+    const mockData = { ... };
+    render(<Component data={mockData} />);
+    
+    // Act
+    const button = screen.getByRole('button', { name: /submit/i });
+    fireEvent.click(button);
+    
+    // Assert
+    expect(screen.getByText('Success')).toBeInTheDocument();
+  });
+});
+```
+
+## Arrange Phase
+
+### Setup Requirements
+- **Always** set up test data explicitly
+- Use descriptive variable names for test data
+- Mock external dependencies (API calls, modules, etc.)
+- Configure test environment (routers, providers, etc.)
+- Use `beforeEach` for common setup, but keep it minimal
+- Prefer inline setup over complex `beforeEach` blocks for clarity
+
+### Mocking Best Practices
+- Mock at the module level when possible
+- Use `jest.mock()` for module mocks
+- Use `vi.mock()` if using Vitest
+- Mock API calls with proper response types
+- Use MSW (Mock Service Worker) for API mocking when appropriate
+- Mock only what's necessary for the test
+
+### Rendering Components
+- Use `render()` from React Testing Library
+- Wrap components with necessary providers (Router, Theme, etc.)
+- Use `renderWithProviders` helper if available
+- Pass only necessary props for the test
+
+## Act Phase
+
+### User Interactions
+- **Always** simulate user interactions, not component internals
+- Use `userEvent` over `fireEvent` when possible (more realistic)
+- Use proper queries: `getByRole`, `getByLabelText`, `getByText`, etc.
+- Prefer accessible queries (role, label) over test IDs
+- Use `findBy*` queries for async operations
+- Use `waitFor` for assertions on async updates
+
+### Query Priority
+1. `getByRole` - Most accessible, preferred
+2. `getByLabelText` - For form inputs
+3. `getByPlaceholderText` - For inputs without labels
+4. `getByText` - For visible text
+5. `getByDisplayValue` - For form values
+6. `getByTestId` - Last resort, only when necessary
+
+## Assert Phase
+
+### Assertion Best Practices
+- **Always** assert on user-visible outcomes
+- Use semantic queries in assertions
+- Assert on what the user sees, not internal state
+- Use descriptive matchers: `toBeInTheDocument()`, `toHaveTextContent()`, etc.
+- Test accessibility: `toHaveAccessibleName()`, `toHaveAttribute()`
+- Use `toHaveBeenCalledWith()` for function mocks with specific arguments
+- Assert on multiple aspects when relevant
+
+### Negative Assertions
+- Use `queryBy*` for elements that should NOT exist
+- Assert absence: `expect(screen.queryByText('Error')).not.toBeInTheDocument()`
+- Use `not.toBeInTheDocument()` for negative assertions
+
+## Test Organization
+
+### Describe Blocks
+- Use descriptive `describe` blocks for grouping related tests
+- Group by component or feature
+- Use nested `describe` blocks for sub-features
+
+### Test Names
+- Use clear, descriptive test names
+- Start with "should" or "must"
+- Describe the behavior being tested
+- Be specific about the scenario
+
+## Additional Best Practices
+
+### Async Testing
+- Use `async/await` for async operations
+- Use `findBy*` queries for elements that appear asynchronously
+- Use `waitFor` for complex async scenarios
+- Set proper timeouts when needed
+
+### Cleanup
+- React Testing Library automatically cleans up after each test
+- Manually cleanup only when necessary (timers, subscriptions, etc.)
+- Use `afterEach` for cleanup only when needed
+
+### Test Isolation
+- Each test should be independent
+- Don't rely on test execution order
+- Reset mocks between tests if needed
+- Use `beforeEach` for common setup, not shared state
+
+### Coverage
+- Aim for meaningful coverage, not just high percentages
+- Test user flows and critical paths
+- Test error states and edge cases
+- Don't test implementation details

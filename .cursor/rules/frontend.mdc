@@ -1,0 +1,81 @@
+---
+globs: *.tsx,*.ts,*.jsx,*.js
+alwaysApply: false
+---
+# Frontend Development Standards
+
+# Tech Stack
+- **Framework:** Next.js 16 (App Router)
+- **Styling:** Tailwind CSS (Utility classes over custom CSS)
+- **Language:** TypeScript (Strict mode)
+
+### Next.js Best Practices
+- Use **App Router** (app directory) for new projects
+- Leverage Server Components by default, use Client Components only when necessary
+- Use proper Next.js data fetching methods (`fetch`, `use`, etc.)
+- Implement proper loading states and error boundaries
+- Use Next.js Image component for optimized images
+- Leverage Next.js built-in routing and navigation
+- Use proper metadata API for SEO
+- Implement proper caching strategies
+- Use Server Actions for form submissions and mutations
+- Follow Next.js file conventions (layout.tsx, page.tsx, etc.)
+
+### Component Structure
+- Organize components in a logical directory structure
+- Use colocation for related files (components, styles, tests)
+- Export components as default when appropriate
+- Use named exports for utilities and helpers
+
+## Styling: Tailwind CSS
+
+### Tailwind Best Practices
+- Use **Tailwind CSS utility classes** for styling
+- Prefer utility classes over custom CSS when possible
+- Use Tailwind's responsive breakpoints (sm, md, lg, xl, 2xl)
+- Leverage Tailwind's design tokens (colors, spacing, typography)
+- Use `@apply` sparingly and only for repeated patterns
+- Create reusable component classes when utilities become too verbose
+- Use Tailwind's dark mode utilities when needed
+- Follow mobile-first responsive design approach
+- Use Tailwind's arbitrary values when needed: `w-[123px]`
+
+### Tailwind Configuration
+- Extend theme in `tailwind.config.js` for project-specific design tokens
+- Use CSS variables for dynamic theming when needed
+- Configure content paths correctly for purging
+
+## TypeScript: Strict Interfaces
+
+### TypeScript Standards
+- Use **strict TypeScript** configuration
+- Define explicit interfaces/types for all props, data structures, and API responses
+- Never use `any` type - use `unknown` and type guards instead
+- Use proper type inference where appropriate
+- Define interfaces for component props with clear naming: `ComponentNameProps`
+- Use discriminated unions for complex state management
+- Leverage TypeScript's utility types (Pick, Omit, Partial, etc.)
+- Use `const assertions` for immutable data structures
+- Define proper return types for functions
+- Use generic types when appropriate for reusable code
+
+### Component Typing
+- Type all component props explicitly
+- Use React.FC or explicit return types for components
+- Type event handlers properly
+- Use proper types for hooks (useState, useEffect, etc.)
+
+### API and Data Typing
+- Define interfaces for all API request/response types
+- Use type guards for runtime type checking
+- Validate external data (API responses, user input) against types
+- Use branded types for IDs and other primitive types when needed
+
+## React Best Practices
+- Use functional components and hooks
+- Follow React hooks rules (only call at top level, proper dependencies)
+- Use proper key props for lists
+- Implement proper memoization (useMemo, useCallback) when needed
+- Avoid unnecessary re-renders
+- Use proper state management (local state, context, or state management library)
+- Handle loading and error states properly
