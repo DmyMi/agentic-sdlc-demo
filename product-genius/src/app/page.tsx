@@ -1,4 +1,5 @@
 import { ProductList } from "@/components/ProductList";
+import { PriceChart } from "@/components/PriceChart";
 
 export default function Home() {
   return (
@@ -24,6 +25,20 @@ export default function Home() {
 
       {/* Main Content Area */}
       <main className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+        {/* Price Chart Section */}
+        <div className="mb-12">
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+            Price Overview
+          </h2>
+          <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+            Compare prices across our product catalog.
+          </p>
+          <div className="mt-6 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-800 sm:p-6">
+            <PriceChart />
+          </div>
+        </div>
+
+        {/* Featured Products Section */}
         <div className="mb-8">
           <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
             Featured Products
